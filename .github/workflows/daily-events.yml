@@ -1,1 +1,20 @@
+name: Daily Pirate Storm events
 
+on:
+  schedule:
+    # 07:00 UTC = 08:00 Paris in winter, 09:00 in summer. GitHub may start it a few minutes late.
+    - cron: "0 7 * * *"
+  workflow_dispatch:   # adds a "Run workflow" button for manual tests
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Post today's events to Discord
+        run: python discord_calendar.py
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
